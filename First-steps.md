@@ -1,10 +1,8 @@
-This page is directed to myself, but feel free to use it. I will be posting my findings about Linux here, as well as some considerations to take in order to set up my dotfiles correctly.
-
 ## Debian
 
-### Package troubleshooting
+### Updates
 
-After a fresh install, you should update and upgrade your packages. To do this, first you may need to solve an error related to the sources where Debian looks for packages. To do this, you can run:
+After a fresh install, you should update and upgrade your packages. To do this, first you may need to solve an error related to sources where Debian looks for packages. To do this, you can run:
 
 ```
 $ su -
@@ -21,13 +19,24 @@ Finally run `$ apt update && apt upgrade`, and you should be set.
 
 ### Superuser
 
-The sudo command may not be initially recognized. To solve this, you must first install it with `$ apt install sudo`. After this, you can edit the sudoers file by running `# visudo` and adding yourself. Example:
+The `sudo` command may not be initially recognized. To solve this, you must first install it with `$ apt install sudo`. After this, you can edit the sudoers file by running `# visudo` and adding yourself to it. Example:
 
 ```
 # User privilege specification
 root    ALL=(ALL:ALL) ALL
 eduardo ALL=(ALL:ALL) ALL
 ```
+
+### Display
+
+Install [Xorg](https://wiki.debian.org/Xorg) by running `# apt install xorg`. This display manager will help you start your window manager later on. After installing it, you probably have the `xrandr` command (if not, install it with `# apt install xrandr`). Use this command to list all connected monitors and their resolutions. You can set your monitors like this:
+
+```
+xrandr --output DP-1 --rotate left
+xrandr --output DP-1 --left-of HDMI-1
+```
+
+In the above example, I'm setting my monitor `DP-1` to be left of my `HDMI-1` monitor, and then setting it to be vertically oriented.
 
 ### GRUB
 
@@ -36,6 +45,8 @@ In case you have GRUB installed and want to alter its resolution, you can do the
 ```
 GRUB_GFXMODE="1920x1080"
 ```
+
+The resolution should be supported by your monitor, otherwise, it may crash. Be sure to use `xrandr` to confirm this.
 
 ### Shell
 
@@ -83,18 +94,4 @@ Noto Font by google for emojis
 
 sudo ln -s /usr/share/spotify/spotify.desktop /usr/share/applications Para que aparezca en rofi
 
-ll='ls -la'
-ls='ls --color=auto'
-
-crontab -e
-0 8,14,20 * * * ~/.config/set_theme.sh
-
-crontab -l
-
 poner que depende de si haces un docuemnts/github/
-
-# Env variables
-DISPLAY=:0
-
-# Jobs
-0 8,14,20 * * * $HOME/.config/i3/scripts/set_theme.sh
