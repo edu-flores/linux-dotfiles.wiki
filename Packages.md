@@ -16,6 +16,8 @@ Plugins:
 
 Web Browser: Chromium
 
+Text Editor: VSCode
+
 Snipping Tool: Flameshot
 
 Status Bar: Polybar
