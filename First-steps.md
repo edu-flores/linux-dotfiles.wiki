@@ -58,8 +58,20 @@ To properly set your desired shell as the default one, you must first confirm th
 
 In the example provided above I used zshell. Note that for this change to take place, you may need to reboot.
 
+### Audio
 
-copy dotfiles
+To set up audio, do `# apt install alsa-utils pulseaudio playerctl`. This last package will come in handy when switching audio media through key bindings (eg. for Spotify). After installing those, you can run `$ alsamixer`, which will bring an audio mixer where you can lower or increase your computer's volume.
+
+Finally, pulseaudio may cause some cracking or popping noises when leaving your computer idle for a couple of minutes. To fix this, run `$ nano ~/.config/pulse/default.pa` and add the following lines to that file (you can create it if it doesn't exists):
+
+```
+.include /etc/pulse/default.pa
+.nofail
+unload-module module-suspend-on-idle
+.fail
+```
+
+
 i3 --no-install-recommends
 polybar rofi alacritty picom flameshot feh zsh btop neofetch
 
@@ -67,26 +79,13 @@ Instalar powerlevel10k
 Instalar auto sugg y syntx high en .zsh
 
 
-
-fix audio crack or pop
-~/.config/pulse/default.pa
-.include /etc/pulse/default.pa
-.nofail
-unload-module module-suspend-on-idle
-.fail
-
 
 ___
 
-xorg (start i3) xrandr (set displays)
-
-modify grub resolution
-
-alsa-utils pulseaudio ¿? (use alsamixer to increase vol)
+startx 
 
 xset b off (remove bell in bash)
 
-playerctl (for media keys w/ spotify)
 
 mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/ fc-cache
 
