@@ -1,1 +1,19 @@
-.
+## Interface
+
+If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) such as Gnome or KDE, after booting up your computer, you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.debian.org/WindowManager) like i3.
+
+## Fonts
+
+You can download fonts with the extension `.ttf` and move them to the appropriate directory to use them.
+
+```
+$ mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/
+```
+
+I recommend downloading a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) because they contain many useful glyphs. Similarly, install the Noto Font by Google for emojis.
+
+## Bell
+
+You can mute your terminal/shell bell with commands. For example, for bash:
+
+`$ xset b off`
