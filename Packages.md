@@ -32,18 +32,4 @@ Wallpaper Setter: Feh
 
 System Monitor: Btop
 
-### Considerations
-
-To enable apps to open web pages, run `$ nano ~/.config/mimeapps.list` and add:
-
-```
-[Default Applications]
-x-scheme-handler/https=chromium.desktop
-x-scheme-handler/http=chromium.desktop
-```
-
-For Rofi, you may need to set up some apps manually for them to appear in the menu. For example:
-
-```bash
-# ln -s /usr/share/spotify/spotify.desktop /usr/share/applications
-```
+Notification Daemon: Dunst
