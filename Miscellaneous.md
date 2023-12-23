@@ -7,7 +7,7 @@ If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) su
 You can download fonts with the extension `.ttf` and move them to the appropriate directory to use them.
 
 ```
-$ mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/
+# mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/
 ```
 
 I recommend downloading a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) because they contain many useful glyphs. Similarly, install the Noto Font by Google for emojis.
