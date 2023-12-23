@@ -33,3 +33,5 @@ Wallpaper Setter: Feh
 System Monitor: Btop
 
 Notification Daemon: Dunst
+
+File Manager: Nautilus
