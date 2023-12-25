@@ -2,11 +2,19 @@
 
 If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) such as Gnome or KDE, after booting up your computer, you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.debian.org/WindowManager) like i3.
 
+To run this command automatically after a successful login, copy this code into `~/.xprofile`, which is a file that will be run after logging into the X session.
+
+```bash
+if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+  exec startx
+fi
+```
+
 ## Fonts
 
 You can download fonts with the extension `.ttf` and move them to the appropriate directory to use them.
 
-```
+```bash
 # mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/
 ```
 
@@ -16,7 +24,7 @@ I recommend downloading a [Nerd Font](https://github.com/ryanoasis/nerd-fonts) b
 
 To enable apps to open web pages, run `$ nano ~/.config/mimeapps.list` and add:
 
-```
+```bash
 [Default Applications]
 x-scheme-handler/https=chromium.desktop
 x-scheme-handler/http=chromium.desktop
