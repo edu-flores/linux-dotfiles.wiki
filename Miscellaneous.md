@@ -5,8 +5,8 @@ If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) su
 To run this command automatically after a successful login, copy this code into `~/.xprofile`, which is a file that will be run after logging into the X session.
 
 ```bash
-if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
-  exec startx
+if [[ -z "$DISPLAY" && "$XDG_VTNR" -eq 1 ]]; then
+    exec startx
 fi
 ```
 
