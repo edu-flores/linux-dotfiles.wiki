@@ -2,7 +2,16 @@
 
 ### Window Manager
 
-[i3](https://wiki.debian.org/i3). Install with `# apt install i3 --no-install-recommends`.
+[i3](https://wiki.debian.org/i3). Install with `# apt install i3 --no-install-recommends` in order not to install other packages like i3lock and i3status.
+
+Additionally, you can install the libanyevent-i3-perl package (name may vary, depending on the distro) to save your workspace layouts. Just run the following commands:
+
+```bash
+$ i3-save-tree --workspace 1 > ~/.config/i3/workspace-1.json
+$ i3-msg "workspace 1; append_layout ~/.config/i3/workspace-1.json
+```
+
+This will save the workspace layout and then apply it, respectively. You can now open apps manually or with a custom script, and they will be put in their corresponding positions.
 
 ### Shell
 
