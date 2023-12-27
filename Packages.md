@@ -21,6 +21,14 @@ Plugins:
 * [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
 * [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
 
+I recommend installing plugins in a ~/.zsh directory, example:
+
+```
+.zsh
+├── zsh-autosuggestions
+└── zsh-syntax-highlighting
+```
+
 ### Others
 
 Web Browser: Chromium
