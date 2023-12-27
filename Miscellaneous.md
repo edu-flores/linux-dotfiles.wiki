@@ -1,6 +1,6 @@
 ## Interface
 
-If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) such as Gnome or KDE, after booting up your computer, you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.debian.org/WindowManager) like i3.
+If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) such as Gnome or KDE, after booting up your computer you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.debian.org/WindowManager) like i3.
 
 To run this command automatically after a successful login, copy this code either into `~/.bash_profile` or `~/.zprofile`, depending on which shell runs after startup.
 
