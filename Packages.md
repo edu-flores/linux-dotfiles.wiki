@@ -46,3 +46,7 @@ Notification Daemon: Dunst
 File Manager: Nautilus
 
 Painting Tool: Drawing
+
+## Considerations
+
+Take in mind that some packages used in the repo dotfiles may be out of date for some special distros, like Debian. For example, Alacritty has swtiched from a `.yml` config file to a `.toml` one, Polybar has deprecated the `content` variable for custom/text modules, etc.
