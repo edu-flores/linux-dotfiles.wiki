@@ -37,7 +37,14 @@ I recommend installing plugins in a ~/.zsh directory, example:
 # ln -s /usr/share/spotify/spotify.desktop /usr/share/applications
 ```
 
-Similarly, you can delete files from that same `/usr/share/applications` folder in order to remove some unwanted applications like this: `# rm app.desktop`. This is useful for removing packages that are not meant to be run from rofi, like picom.
+Similarly, you can modify files from that same `/usr/share/applications` folder in order to remove some unwanted applications using `# nano app.desktop`, and then adding `NoDisplay=true` to the end of it. This is useful for removing packages that are not meant to be run from rofi, like picom or cmatrix. Example:
+
+```bash
+[Desktop Entry]
+Version=1.0
+Name=CMatrix
+NoDisplay=true
+```
 
 ### Others
 
