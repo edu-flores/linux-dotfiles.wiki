@@ -29,6 +29,16 @@ I recommend installing plugins in a ~/.zsh directory, example:
 └── zsh-syntax-highlighting
 ```
 
+### Application Launcher
+
+[Rofi](https://wiki.archlinux.org/title/rofi). You may need to set up some apps manually for them to appear in the `drun` menu. For example:
+
+```bash
+# ln -s /usr/share/spotify/spotify.desktop /usr/share/applications
+```
+
+Similarly, you can delete files from that same `/usr/share/applications` folder in order to remove some unwanted applications like this: `# rm app.desktop`. This is useful for removing packages that are not meant to be run from rofi, like picom.
+
 ### Others
 
 Web Browser: Chromium
@@ -57,4 +67,4 @@ Painting Tool: Drawing
 
 ## Considerations
 
-Take in mind that some packages used in the repo dotfiles may be out of date for some special distros, like Debian. For example, Alacritty has swtiched from a `.yml` config file to a `.toml` one, Polybar has deprecated the `content` variable for custom/text modules, etc.
+Take in mind that some packages used in the repo dotfiles **may** be out of date for some special distros, like Debian. For example, Alacritty has swtiched from a `.yml` config file to a `.toml` one, Polybar has deprecated the `content` variable for custom/text modules, etc.
