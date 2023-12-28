@@ -49,8 +49,6 @@ Snipping Tool: Flameshot
 
 Status Bar: Polybar
 
-Application Launcher: Rofi
-
 Terminal Emulator: Alacritty
 
 Window Compositor: Picom
