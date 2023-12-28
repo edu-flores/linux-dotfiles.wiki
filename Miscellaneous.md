@@ -35,17 +35,3 @@ x-scheme-handler/http=chromium.desktop
 You can mute your terminal/shell bell with commands. For example, for bash:
 
 `$ xset b off`
-
-## Extra
-
-For Rofi, you may need to set up some apps manually for them to appear in the menu. For example:
-
-```bash
-# ln -s /usr/share/spotify/spotify.desktop /usr/share/applications
-```
-
-To display a calendar, the package `ncal` may not be installed by default, run: 
-
-```bash
-# apt install ncal
-```
