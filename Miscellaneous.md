@@ -32,6 +32,4 @@ x-scheme-handler/http=chromium.desktop
 
 ## Bell
 
-You can mute your terminal/shell bell with commands. For example, for bash:
-
-`$ xset b off`
+You can mute your PC speaker bell with terminal commands. For example, in Xorg you can do `$ xset -b`. However, to mute it globally and permanently, create a `/etc/modprobe.d/nobeep.conf` file and add `blacklist pcspkr` to it.
