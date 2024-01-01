@@ -21,10 +21,11 @@ Plugins:
 * [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
 * [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
 
-I recommend installing plugins in a ~/.zsh directory, example:
+I recommend git-cloning plugins and theme tools in a ~/.zsh directory, example:
 
 ```
 .zsh
+├── powerlevel10k
 ├── zsh-autosuggestions
 └── zsh-syntax-highlighting
 ```
