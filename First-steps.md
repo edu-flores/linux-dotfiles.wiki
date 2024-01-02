@@ -64,7 +64,7 @@ Modify the line where the resolution is set, for example:
 GRUB_GFXMODE="1920x1080"
 ```
 
-Make sure the resolution is supported by your monitor; otherwise, it may crash. Confirm this using `xrandr`.
+Make sure the resolution is supported by your monitor; otherwise, it may crash. Confirm this using `xrandr`. Finally, run `# update-grub` to save changes.
 
 ### Shell
 
