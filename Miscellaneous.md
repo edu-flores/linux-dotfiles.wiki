@@ -1,6 +1,6 @@
 ## Window Server
 
-If you haven't installed any [DE](https://wiki.debian.org/DesktopEnvironment) such as Gnome or KDE, after booting up your computer, you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.debian.org/WindowManager) like i3.
+If you haven't installed any [DE](https://wiki.archlinux.org/title/desktop_environment) such as Gnome or KDE, after booting up your computer, you will be greeted by the TTY. Here, you can run `$ startx` to initiate your [WM](https://wiki.archlinux.org/title/Window_manager) like i3.
 
 To run this command automatically after a successful login, copy this code either into `~/.bash_profile` or `~/.zprofile`, depending on which shell runs after startup.
 
@@ -14,7 +14,7 @@ fi
 
 You can download fonts with the extension `.ttf` and move them to the appropriate directory to use them.
 
-```bash
+```console
 # mv Downloads/FiraCodeNerdFont-Regular.ttf /usr/local/share/fonts/
 ```
 
@@ -26,7 +26,7 @@ For apps using [GTK](https://wiki.archlinux.org/title/GTK), you can download the
 
 To set the appearance, you can download lxappearance and manually set the new themes and icons. To see the changes, you must reboot; however, you can download an xsettings daemon like xsettingsd, and prepare a `~/.xsettingsd` or `~/.config/xsettingsd/.xsettingsd` file with the following content:
 
-```bash
+```console
 Net/IconThemeName "ThemeName"
 Net/ThemeName "ThemeName"
 ```
@@ -37,7 +37,7 @@ Then, you can send a Hang-Up signal with `$ pkill -HUP xsettingsd` to dynamicall
 
 To enable apps to open web pages, run `$ nano ~/.config/mimeapps.list` and add:
 
-```bash
+```console
 [Default Applications]
 x-scheme-handler/https=chromium.desktop
 x-scheme-handler/http=chromium.desktop
