@@ -2,11 +2,11 @@
 
 ### Window Manager
 
-[i3](https://wiki.debian.org/i3). Install with `# apt install i3 --no-install-recommends` in order not to install other packages like i3lock and i3status.
+[i3](https://wiki.debian.org/i3). Install with `# apt install i3 --no-install-recommends` or `# pacman -S i3-wm` in order not to install other packages like i3lock and i3status.
 
 Additionally, you can install the libanyevent-i3-perl package (name may vary, depending on the distro) to save your workspace layouts. Just run the following commands:
 
-```bash
+```console
 $ i3-save-tree --workspace 1 > ~/.config/i3/workspace-1.json
 $ i3-msg "workspace 1; append_layout ~/.config/i3/workspace-1.json
 ```
@@ -34,13 +34,13 @@ I recommend git-cloning plugins and theme tools in a ~/.zsh directory, example:
 
 [Rofi](https://wiki.archlinux.org/title/rofi). You may need to set up some apps manually for them to appear in the `drun` menu. For example:
 
-```bash
+```console
 # ln -s /usr/share/spotify/spotify.desktop /usr/share/applications
 ```
 
 Similarly, you can modify files from that same `/usr/share/applications` folder in order to remove some unwanted applications using `# nano app.desktop`, and then adding `NoDisplay=true` to the end of it. This is useful for removing packages that are not meant to be run from rofi, like picom or cmatrix. Example:
 
-```bash
+```console
 [Desktop Entry]
 Version=1.0
 Name=CMatrix
@@ -73,4 +73,4 @@ Painting Tool: Drawing
 
 ## Considerations
 
-Take in mind that some packages used in the repo dotfiles **may** be out of date for some special distros, like Debian. For example, Alacritty has swtiched from a `.yml` config file to a `.toml` one, Polybar has deprecated the `content` variable for custom/text modules, etc.
+Take in mind that some packages used in the repo dotfiles **may** be out of date for some special distros, like Arch. For example, Alacritty has swtiched from a `.yml` config file to a `.toml` one, Polybar has deprecated the `content` variable for custom/text modules, etc.
