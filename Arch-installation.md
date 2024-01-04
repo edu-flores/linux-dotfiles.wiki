@@ -1,28 +1,29 @@
-This is the way I've found the most convenient for installing Arch. Yours may slightly differ, but this is what's worked for me.
+This is the method I find most convenient for installing Arch in my personal desktop. Yours may vary slightly, but this is what I usually follow.
 Official installation guide: [Arch Wiki](https://wiki.archlinux.org/title/installation_guide).
 
-**Disclaimer: Read everything from the official guide, don't assume anything from this one. The installation depends on your specific system.**
+**Disclaimer: Read everything from the official guide; don't assume anything from this one. The installation depends on your specific system.**
 
 ## Verification
 
-To verify boot mode:
+To check the boot mode:
 
 `# cat /sys/firmware/efi/fw_platform_size`
 
-To check your internet:
+To test your internet connection:
 
 `# ping google.com`
 
-## Partitioning, formatting and mounting
+## Partitioning, Formatting, and Mounting
 
 ### Partitioning
 
 I recommend using `# cfdisk` with the GPT label for this step.
 
-You'll need three partitions.
+You'll need three partitions:
+
 1. Boot (300MiB or > 1 GiB if installing multiple kernels)
-2. Swap (Half your RAM is more than enough, if planning on hibernating then do your full RAM)
-3. Root (Rest of the space available)
+2. Swap (Half your RAM is more than enough; if planning on hibernating, use your full RAM)
+3. Root (Use the rest of the available space)
 
 ### Formatting
 1. `# mkfs.ext4 /dev/[root_partition]`
@@ -31,12 +32,13 @@ You'll need three partitions.
 
 ### Mounting
 1. `# mount /dev/[root_partition] /mnt`
-2. `# mount --mkdir /dev/[efi_system_partition] /mnt/boot/efi`
-3. `# swapon /dev/[swap_partition]`
+2. `# mkdir -p /mnt/boot/efi`
+3. `# mount /dev/[efi_system_partition] /mnt/boot/efi`
+4. `# swapon /dev/[swap_partition]`
 
 ## Installation
 
-Here is where you may install your desired packages, for example:
+Install your desired packages, for example:
 
 `# pacstrap -K /mnt base linux linux-firmware base-devel grub efibootmgr networkmanager intel-ucode nano`
 
@@ -52,7 +54,7 @@ Generate an fstab:
 
 ### Change root
 
-To change root into the new system, do:
+To change root into the new system:
 
 `# arch-chroot /mnt`
 
@@ -68,11 +70,12 @@ Run:
 
 ### Localization
 
-Uncomment your needed locales from `/etc/locale.gen`, example: 
+Uncomment your needed locales from `/etc/locale.gen`, for example:
 
-`en_US.UTF-8 UTF-8`
-
-`es_MX.UTF-8 UTF-8`
+```bash
+en_US.UTF-8 UTF-8
+es_MX.UTF-8 UTF-8
+```
 
 Then run:
 
@@ -80,25 +83,25 @@ Then run:
 
 ### Language
 
-Set it by editing `/etc/locale.conf`, and adding adding one of the previous locales, example: 
+Set it by editing `/etc/locale.conf` and adding one of the previous locales, for example:
 
 `LANG=en_US.UTF-8`
 
-Similarly, set your keyboard layout: 
+Similarly, set your keyboard layout:
 
 `# loadkeys [layout]`
 
-You can see available layouts with `# localectl list-keymaps`. You'll need to edit `/etc/vconsole.conf` and also set it there, example: 
+You can see available layouts with `# localectl list-keymaps`. Edit `/etc/vconsole.conf` and set it there, for example:
 
 `KEYMAP=la-latin1`
 
 ### Hostname
 
-Edit `/etc/hostname`, and add your hostname there.
+Edit `/etc/hostname` and add your hostname there.
 
 ### Root password
 
-Add a password:
+Set a password:
 
 `# passwd`
 
@@ -110,25 +113,25 @@ Create a user:
 
 `# passwd [name]`
 
-Add him to the sudoers by uncommenting the `# %wheel ALL=(ALL) NOPASSWD: ALL` section, doing:
+Add the user to the sudoers by uncommenting the `%wheel ALL=(ALL) NOPASSWD: ALL` section:
 
 `# EDITOR=nano visudo`
 
 ### Network
 
-Enable the network service in order to have internet:
+Enable the network service to have internet access:
 
 `# systemctl enable NetworkManager`
 
 ### Bootloader
 
-Install GRUB, doing:
+Install GRUB:
 
 `# grub-install /dev/[device]`
 
 Then enable os-prober by editing `/etc/default/grub` and uncommenting `#GRUB_DISABLE_OS_PROBER=false`.
 
-Finally update the configuration:
+Finally, update the configuration:
 
 `# grub-mkconfig -o /boot/grub/grub.cfg`
 
