@@ -138,3 +138,32 @@ Finally, update the configuration:
 ### Last steps
 
 Exit the chroot environment by typing `# exit`, unmount all partitions with `# umount -a`, and finally `# reboot`.
+
+## Dual Boot
+
+If you have Windows already installed on another drive and want to make it accessible via GRUB:
+
+1. Install os-prober package, which searches for other installed systems (`# pacman -S os-prober`).
+2. Use `fdisk -l` or similar to identify the EFI partition from Windows, example:
+
+```
+$ fdisk -l
+
+Disk /dev/sdb: 223.57 GiB, 240057409536 bytes, 468862128 sectors
+Disk model: KINGSTON SA400S3
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 5693B4F1-3895-4A2F-9EB7-1360A1A59564
+
+Device         Start       End   Sectors   Size Type
+/dev/sdb1       2048    206847    204800   100M EFI System  <- This one!
+/dev/sdb2     206848    239615     32768    16M Microsoft reserved
+/dev/sdb3     239616 467739037 467499422 222.9G Microsoft basic data
+/dev/sdb4  467740672 468858879   1118208   546M Windows recovery environment
+```
+
+3. Mount the EFI partition (`# mount /dev/[efi_system_partition] /mnt`).
+4. Run `sudo os-prober` to check if it detects the Windows system.
+5. Reload the GRUB config file with `# grub-mkconfig -o /boot/grub/grub.cfg`.
