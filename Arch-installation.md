@@ -113,7 +113,7 @@ Create a user:
 
 `# passwd [name]`
 
-Add the user to the sudoers by uncommenting the `%wheel ALL=(ALL) NOPASSWD: ALL` section:
+Add the user to the sudoers by uncommenting the `%wheel ALL=(ALL) ALL` section:
 
 `# EDITOR=nano visudo`
 
