@@ -102,11 +102,20 @@ This will open an audio mixer where you can adjust your computer's volume. You m
 
 #### Nvidia
 
-To install the proprietary Nvidia drivers, replacing the nouveau ones, assuming you have the linux kernel (not linux-lts, etc.) and a Maxwell or newer graphics card architecture, follow these steps:
+To install the proprietary Nvidia drivers (replacing the nouveau ones), assuming you have the linux kernel (not linux-lts, etc.) and a Maxwell or newer graphics card architecture, follow these steps:
 
-1. Install the nvidia package: `# pacman -S nvidia`
-2. Edit the `/etc/mkinitcpio.conf` file and remove the `kms` hook from the `HOOKS` array.
-3. Reboot
+1. Install the nvidia package: `# pacman -S nvidia`.
+2. Edit the `/etc/mkinitcpio.conf` file and modify the modules array to: `MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)`.
+3. Edit the `/etc/default/grub` file and modify the following like by adding the last two kernel parameters shown here: `GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet nvidia-drm.modeset=1 nvidia-drm.fbdev=0"`.
+4. Save the previous changes by running `sudo grub-mkconfig -o /boot/grub/grub.cfg` and `sudo mkinitcpio -P`.
+5. Reboot.
+
+To be sure, you can also blacklist the nouveau driver to ensure the proprietary one gets used instead. Do this by creating the file `/etc/modprobe.d/blacklist-nouveau.conf` and adding:
+
+```bash
+blacklist nouveau
+options nouveau modeset=0
+```
 
 Lastly, create a pacman hook to be run everytime the linux kernel updates, or the nvidia drivers get updated. Do this in `/etc/pacman.d/hooks/nvidia.hook`. Result:
 
@@ -120,12 +129,14 @@ Target=nvidia
 Target=linux
 
 [Action]
-Description=Update NVIDIA module in initcpio
+Description=Updating NVIDIA module in initcpio
 Depends=mkinitcpio
 When=PostTransaction
 NeedsTargets
 Exec=/bin/sh -c 'while read -r trg; do case $trg in linux*) exit 0; esac; done; /usr/bin/mkinitcpio -P'
 ```
+
+After being done, run `nvidia-smi` to verify the correct installation of the drivers. If you do this before rebooting, an error may appear instead, but that doesn't mean the installation was unsuccessful.
 
 ## Debian
 
